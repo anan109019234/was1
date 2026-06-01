@@ -1,11 +1,575 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Mengatur Data Array untuk Elemen Berulang (Astro Power)
+const services = [
+  { num: '01', title: 'Strategi & Transformasi Bisnis', tag: 'Strategis' },
+  { num: '02', title: 'Pengembangan Organisasi & SDM', tag: 'Organisasi' },
+  { num: '03', title: 'Tata Kelola Perusahaan & Kepatuhan', tag: 'Governance' },
+  { num: '04', title: 'Ekspansi Pasar & Pengembangan Bisnis', tag: 'Ekspansi' },
+  { num: '05', title: 'Manajemen Perubahan & Kepemimpinan', tag: 'Kepemimpinan' }
+];
+
+const faqs = [
+  { q: "Jenis bisnis apa yang Wasundara tangani?", a: "Kami bekerja dengan perusahaan skala menengah hingga korporasi besar di berbagai sektor — properti, teknologi, manufaktur, ritel, jasa keuangan, dan konglomerasi keluarga yang sedang menjalani transisi kepemimpinan." },
+  { q: "Bagaimana cara memulai keterlibatan dengan Wasundara?", a: "Seluruh proses dimulai melalui WhatsApp. Hubungi kami langsung untuk sesi diskusi awal tanpa biaya, di mana kami akan memahami konteks bisnis Anda dan merekomendasikan pendekatan yang paling sesuai." },
+  { q: "Berapa lama rata-rata durasi keterlibatan konsultansi?", a: "Bergantung pada lingkup proyek. Sesi diagnostik strategis dapat diselesaikan dalam tiga hingga empat minggu. Program transformasi organisasi jangka panjang biasanya berlangsung antara tiga hingga dua belas bulan." },
+  { q: "Apakah Wasundara melayani klien di luar Bali?", a: "Ya. Meskipun berbasis di Bali, kami melayani klien di seluruh Indonesia dan secara regional. Keterlibatan dapat dilakukan secara hibrida — tatap muka maupun jarak jauh — sesuai kebutuhan Anda." },
+  { q: "Apakah ada opsi kemitraan jangka panjang?", a: "Tentu. Kami menawarkan keterlibatan retainer bulanan bagi perusahaan yang memerlukan pendampingan strategis berkelanjutan — ideal untuk organisasi yang sedang dalam fase pertumbuhan atau transformasi aktif." },
+  { q: "Bagaimana kerahasiaan informasi klien dijaga?", a: "Setiap keterlibatan dilindungi oleh perjanjian kerahasiaan (NDA) formal. Informasi strategis klien tidak pernah dibagikan kepada pihak ketiga manapun. Integritas dan kepercayaan adalah fondasi dari setiap hubungan kerja kami." }
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout 
+  title="Wasundara Consulting — Konsultan Pajak Bali" 
+  description="Wasundara Consulting. Firma konsultan premium berbasis di Indonesia, memadukan kecerdasan strategis modern dengan filosofi keseimbangan Nusantara."
+>
+  <Navbar />
+
+  <!-- MAIN WRAPPER -->
+  <main>
+    
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-watermark" id="hero-watermark">Wasundara</div>
+      <div class="hero-portrait-wrap">
+        <img
+          class="hero-portrait"
+          id="hero-portrait"
+          src="w.png"
+          alt="Wasundara Consulting Professional"
+        />
+      </div>
+      <div class="hero-vignette"></div>
+      <div class="hero-grain"></div>
+      
+      <div class="hero-content">
+        <div class="hero-eyebrow" id="hero-eyebrow">Konsultan Pajak Bali</div>
+        <h1 class="hero-headline" id="hero-headline">
+          <span class="line-wrap"><span class="reveal-line">Strategi yang</span></span>
+          <span class="line-wrap"><span class="reveal-line">Menggerakkan <em>Pertumbuhan</em></span></span>
+          <span class="line-wrap"><span class="reveal-line">Berkelanjutan.</span></span>
+        </h1>
+        <p class="hero-sub" id="hero-sub">
+          Wasundara Consulting membantu perusahaan di Indonesia mencapai kepatuhan fiskal dan efisiensi pajak yang terukur — dengan pendekatan yang tenang, terarah, dan berorientasi pada kepastian hukum.
+        </p>
+        <div class="hero-cta" id="hero-cta">
+          <a href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener" class="btn-primary"><span>Mulai Konsultasi</span></a>
+          <a href="#section-services" class="btn-ghost">
+            Layanan Kami
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-text">Gulir</div>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+      <div class="marquee-inner">
+        {Array(2).fill([
+          "Transformasi Organisasi", "Strategi Bisnis Korporat", "Pengembangan Kepemimpinan",
+          "Manajemen Perubahan", "Ekspansi Pasar", "Tata Kelola Perusahaan"
+        ]).flat().map((item) => (
+          <div class="marquee-item">{item}</div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section-about" id="section-about">
+      <div class="about-left">
+        <div class="about-label">Tentang Wasundara</div>
+        <h2 class="about-headline">
+          <span class="headline-line"><span class="reveal-line">Terpercaya.</span></span>
+          <span class="headline-line"><span class="reveal-line"><em>Berpengalaman.</em></span></span>
+          <span class="headline-line"><span class="reveal-line">Strategis.</span></span>
+        </h2>
+        <p class="about-body">
+          Selama lebih dari satu dekade, Wasundara Consulting telah mendampingi para pemimpin bisnis Indonesia dalam mengambil keputusan strategis yang berani dan terukur. Pendekatan kami berlandaskan filosofi <em style="font-family: var(--font-editorial); color: var(--gold-light);">Tri Hita Karana</em> — keselarasan antara manusia, alam, dan tujuan — yang kami terjemahkan ke dalam harmoni antara strategi, organisasi, dan pasar.
+        </p>
+        <a href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener" class="btn-primary"><span>Pelajari Lebih Lanjut</span></a>
+      </div>
+      <div class="about-right">
+        <div class="about-stat-grid">
+          <div class="stat-card"><div class="stat-number"><span class="count-up" data-target="150">0</span><span class="stat-suffix">+</span></div><div class="stat-label">Klien Korporat</div></div>
+          <div class="stat-card"><div class="stat-number"><span class="count-up" data-target="12">0</span><span class="stat-suffix">+</span></div><div class="stat-label">Tahun Pengalaman</div></div>
+          <div class="stat-card"><div class="stat-number"><span class="count-up" data-target="300">0</span><span class="stat-suffix">+</span></div><div class="stat-label">Proyek Diselesaikan</div></div>
+          <div class="stat-card"><div class="stat-number"><span class="count-up" data-target="97">0</span><span class="stat-suffix">%</span></div><div class="stat-label">Tingkat Kepuasan Klien</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section-services" id="section-services">
+      <div class="services-header">
+        <h2 class="services-headline">Mitra Strategis Anda,<br><em>Siap Bergerak Bersama</em></h2>
+        <p class="services-desc">Solusi konsultansi korporat komprehensif untuk pemimpin dan eksekutif yang bergerak cepat.</p>
+      </div>
+      
+      {services.map((service, index) => (
+        <div class="service-row" data-index={index}>
+          <span class="service-num">{service.num}</span>
+          <span class="service-title">{service.title}</span>
+          <span class="service-tag">{service.tag}</span>
+        </div>
+      ))}
+
+      <div style="margin-top: 60px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+        <a href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener" class="btn-primary"><span>Diskusikan Kebutuhan Anda</span></a>
+        <span style="font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.15em; font-weight: 300;">Hubungi kami langsung melalui WhatsApp.</span>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section-features" id="section-features">
+      <div class="section-label">Mengapa Wasundara</div>
+      <h2 class="about-headline" style="max-width: 680px; margin-bottom: 0;">
+        <span class="headline-line"><span class="reveal-line">Bukan sekadar konsultasi —</span></span>
+        <span class="headline-line"><span class="reveal-line"><em>transformasi nyata</em> dengan dampak terukur.</span></span>
+      </h2>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l1.5 4.5H16l-3.7 2.7 1.4 4.3L10 11l-3.7 2.5 1.4-4.3L4 6.5h4.5L10 2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">Respons Cepat &amp; Terstruktur</h3>
+          <p class="feature-desc">Setiap klien mendapatkan tim yang berdedikasi dengan waktu respons yang terukur. Tidak ada birokratisasi, tidak ada penundaan yang tidak perlu. Hanya solusi yang tegas dan tepat sasaran.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">Transparansi Penuh</h3>
+          <p class="feature-desc">Kami beroperasi dengan standar keterbukaan tertinggi. Setiap rekomendasi strategis dilengkapi data, konteks, dan proyeksi yang jelas — agar klien selalu berada dalam kendali penuh.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M10 6v4l3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="feature-title">Keterlibatan yang Fleksibel</h3>
+          <p class="feature-desc">Dari sesi konsultasi tunggal hingga kemitraan jangka panjang, kami menyesuaikan keterlibatan dengan ritme dan kebutuhan bisnis Anda — tanpa komitmen berlebihan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 16l4-4m0 0l3-8 3 8m-6 0h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-title">Keahlian Lintas Industri</h3>
+          <p class="feature-desc">Pengalaman kami mencakup sektor properti, teknologi, manufaktur, ritel, dan jasa keuangan — memberikan perspektif yang luas namun tetap kontekstual terhadap realitas pasar Indonesia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT -->
+    <section class="section-split" id="section-split">
+      <div class="split-image-wrap">
+        <img class="split-image" id="split-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80&fit=crop" alt="Pendekatan Konsultansi Wasundara" />
+        <div class="split-image-overlay"></div>
+      </div>
+      <div class="split-content">
+        <div class="section-label">Filosofi Kami</div>
+        <h2 class="split-headline">Konsultansi Berbasis<br><em>Keselarasan Strategis</em></h2>
+        <div class="split-divider"></div>
+        <p class="split-body">Kami percaya bahwa pertumbuhan bisnis yang sejati lahir dari keseimbangan — antara ambisi dan keberlanjutan, antara kecepatan dan kehati-hatian, antara inovasi dan nilai-nilai yang kokoh.</p>
+        <p class="split-body">Wasundara Consulting mendampingi klien dari berbagai sektor: mulai dari konglomerasi keluarga yang menavigasi transisi generasi, perusahaan teknologi yang mempersiapkan ekspansi regional, hingga korporasi mapan yang memerlukan transformasi menyeluruh. Setiap keterlibatan kami bersifat presisi, kontekstual, dan berorientasi pada hasil jangka panjang.</p>
+        <a href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener" class="btn-primary" style="margin-top: 16px; align-self: flex-start;"><span>Jadwalkan Diskusi</span></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-faq" id="section-faq">
+      <div class="faq-header">
+        <div class="section-label" style="justify-content: center;">Pertanyaan Umum</div>
+        <h2 class="faq-headline">Yang Sering<br><em>Ditanyakan</em></h2>
+        <p class="faq-sub">Semua yang perlu Anda ketahui sebelum memulai keterlibatan dengan Wasundara.</p>
+      </div>
+      
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <div class="faq-item">
+            <div class="faq-q">
+              <span class="faq-q-text">{faq.q}</span>
+              <span class="faq-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">{faq.a}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="section-blog" id="section-blog">
+      <div class="blog-header">
+        <h2 class="blog-headline">Wawasan &amp; <em style="font-family: var(--font-display); font-style: italic; color: var(--gold-light);">Perspektif</em></h2>
+        <a href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener" class="btn-ghost">
+          Diskusikan Bersama Kami
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-image-wrap"><img class="blog-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&fit=crop" alt="Strategi Transformasi"></div>
+          <div class="blog-card-content">
+            <div class="blog-category">Transformasi Organisasi</div>
+            <h3 class="blog-title">Memimpin Perubahan di Tengah Ketidakpastian</h3>
+            <p class="blog-excerpt">Bagaimana pemimpin bisnis Indonesia dapat membangun ketahanan organisasi dan mengeksekusi transformasi secara efektif di era disrupsi.</p>
+            <div class="blog-author"><div class="author-avatar">WC</div><span class="author-name">Tim Wasundara</span></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-image-wrap"><img class="blog-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80&fit=crop" alt="Strategi Ekspansi"></div>
+          <div class="blog-card-content">
+            <div class="blog-category">Strategi Korporat</div>
+            <h3 class="blog-title">Peta Jalan Ekspansi Bisnis Regional</h3>
+            <p class="blog-excerpt">Kerangka strategis untuk perusahaan Indonesia yang mempertimbangkan ekspansi ke pasar ASEAN — dari analisis pasar hingga struktur operasional.</p>
+            <div class="blog-author"><div class="author-avatar">WC</div><span class="author-name">Tim Wasundara</span></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-image-wrap"><img class="blog-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80&fit=crop" alt="Kepemimpinan"></div>
+          <div class="blog-card-content">
+            <div class="blog-category">Kepemimpinan</div>
+            <h3 class="blog-title">Transisi Kepemimpinan dalam Bisnis Keluarga</h3>
+            <p class="blog-excerpt">Navigasi pergantian generasi dalam konglomerasi keluarga Indonesia — menjaga warisan sambil mempersiapkan masa depan yang kompetitif.</p>
+            <div class="blog-author"><div class="author-avatar">WC</div><span class="author-name">Tim Wasundara</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <a href="#" class="nav-logo"><span>W</span>Wasundara Consulting</a>
+        <ul class="footer-links">
+          <li><a href="#hero">Beranda</a></li>
+          <li><a href="#section-about">Tentang Kami</a></li>
+          <li><a href="#section-services">Layanan</a></li>
+          <li><a href="#section-faq">FAQ</a></li>
+        </ul>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px;">
+          <a href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener" class="btn-primary"><span>Hubungi via WhatsApp</span></a>
+          <span style="font-size: 10px; color: rgba(255,255,255,0.2); letter-spacing: 0.15em; text-align: right; font-weight: 300;">Konsultasi langsung. Tanpa formulir.</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Wasundara Consulting. Hak Cipta Dilindungi.</p>
+        <p class="footer-copy" style="font-style: italic; font-family: var(--font-editorial); font-size: 13px; color: rgba(255,255,255,0.12);">Keselarasan antara strategi, manusia, dan tujuan.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <WhatsAppFloat />
 </Layout>
+
+<script>
+  // Inisialisasi GSAP & ScrollTrigger di Sisi Klien Astro
+  document.addEventListener('DOMContentLoaded', () => {
+    // @ts-ignore
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. HERO ANIMATION INTRO
+    // @ts-ignore
+    const heroTl = gsap.timeline({ delay: 0.2 });
+    heroTl
+      .fromTo('#hero-eyebrow', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, ease: 'power3.out' })
+      .fromTo('.reveal-line', { y: '110%' }, { y: '0%', duration: 1.1, ease: 'power4.out', stagger: 0.12 }, '-=0.6')
+      .fromTo('#hero-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+      .fromTo('#hero-cta', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+      .fromTo('#hero-portrait', { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, ease: 'power2.out' }, 0.1);
+
+    // Parallax Efek Hero
+    // @ts-ignore
+    ScrollTrigger.create({
+      trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true,
+      onUpdate: (self) => {
+        // @ts-ignore
+        gsap.set('#hero-watermark', { y: self.progress * -120 });
+        // @ts-ignore
+        gsap.set('#hero-portrait', { scale: 1 + self.progress * 0.08, y: self.progress * 60 });
+        // @ts-ignore
+        gsap.set('.hero-content', { y: self.progress * 80, opacity: 1 - self.progress * 1.2 });
+      }
+    });
+
+    // 2. REVEAL ANIMATION UNTUK ELEMEN HALAMAN
+    const sections = [
+      { id: '#section-about', elements: ['.about-label', '.headline-line .reveal-line', '.about-body', '.btn-primary', '.stat-card'] },
+      { id: '#section-services', elements: ['.services-header > *', '.service-row'] },
+      { id: '#section-features', elements: ['.section-label', '.headline-line .reveal-line', '.feature-card'] },
+      { id: '#section-faq', elements: ['.faq-header > *', '.faq-item'] },
+      { id: '#section-blog', elements: ['.blog-header > *', '.blog-card'] }
+    ];
+
+    sections.forEach(sec => {
+      // @ts-ignore
+      ScrollTrigger.create({
+        trigger: sec.id, start: 'top 75%',
+        onEnter: () => {
+          // @ts-ignore
+          gsap.fromTo(sec.elements, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 });
+        }
+      });
+    });
+
+    // 3. STATS COUNT UP
+    // @ts-ignore
+    ScrollTrigger.create({
+      trigger: '.about-stat-grid', start: 'top 80%',
+      onEnter: () => {
+        document.querySelectorAll('.count-up').forEach(el => {
+          // @ts-ignore
+          const target = parseInt(el.dataset.target);
+          // @ts-ignore
+          gsap.fromTo(el, { innerText: 0 }, {
+            innerText: target, duration: 1.5, ease: 'power2.out', snap: { innerText: 1 },
+            onUpdate: function() { el.textContent = Math.round(parseFloat(el.textContent)).toLocaleString(); }
+          });
+        });
+      }
+    });
+
+    // 4. ACCORDION FAQ
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        if (!item) return;
+        const answer = item.querySelector('.faq-answer');
+        const inner = item.querySelector('.faq-answer-inner');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          const a = openItem.querySelector('.faq-answer');
+          // @ts-ignore
+          gsap.to(a, { maxHeight: 0, duration: 0.5, ease: 'power3.inOut' });
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          // @ts-ignore
+          const h = inner.offsetHeight;
+          // @ts-ignore
+          gsap.fromTo(answer, { maxHeight: 0 }, { maxHeight: h + 40, duration: 0.5, ease: 'power3.inOut' });
+        }
+      });
+    });
+
+    // 5. MAGNETIC BUTTONS EFFECT
+    document.querySelectorAll('.btn-primary, .btn-schedule').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        // @ts-ignore
+        const dx = e.clientX - (r.left + r.width/2);
+        // @ts-ignore
+        const dy = e.clientY - (r.top + r.height/2);
+        // @ts-ignore
+        gsap.to(btn, { x: dx * 0.25, y: dy * 0.25, duration: 0.4, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        // @ts-ignore
+        gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+      });
+    });
+
+  });
+</script>
+
+<style>
+  /* --- HERO STYLES --- */
+  .hero {
+    position: relative; height: 100vh; min-height: 800px; overflow: hidden;
+    display: flex; align-items: flex-end; padding: 0 60px 100px;
+  }
+  .hero-watermark {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: var(--font-display); font-size: clamp(80px, 14vw, 200px); font-weight: 600;
+    color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); white-space: nowrap;
+    letter-spacing: -0.02em; pointer-events: none; z-index: 0; line-height: 1;
+  }
+  .hero-portrait-wrap {
+    position: absolute; right: 0; top: 0; width: 55%; height: 100%; overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, black 20%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%);
+  }
+  .hero-portrait { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform-origin: center bottom;}
+  .hero-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, transparent 30%, rgba(10,10,10,0.85) 100%); z-index: 1;}
+  .hero-grain {
+    position: absolute; inset: 0; z-index: 2; opacity: 0.03; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+  .hero-content { position: relative; z-index: 3; max-width: 600px; }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px; font-weight: 500; display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); flex-shrink: 0; }
+  .hero-headline { font-family: var(--font-display); font-size: clamp(42px, 5.5vw, 78px); font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 28px; }
+  .hero-headline em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 380px; margin-bottom: 44px; font-weight: 300; }
+  .hero-cta { display: flex; align-items: center; gap: 24px; }
+  
+  /* --- BUTTON COMPONENT BASE --- */
+  .btn-primary {
+    background: var(--gold); color: var(--black); font-family: var(--font-body); font-size: 10px;
+    letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; padding: 16px 36px;
+    border: none; position: relative; overflow: hidden; display: inline-block; text-decoration: none;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0; background: var(--black);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1); z-index: 0;
+  }
+  .btn-primary:hover { color: var(--gold); }
+  .btn-primary:hover::before { transform: scaleX(1); }
+  .btn-primary span { position: relative; z-index: 1; }
+  
+  .btn-ghost {
+    background: transparent; color: rgba(255,255,255,0.6); font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; font-weight: 500; padding: 16px 0; border: none; display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .btn-ghost svg { transition: transform 0.3s ease; }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost:hover svg { transform: translateX(6px); }
+
+  .hero-scroll { position: absolute; bottom: 40px; right: 60px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .scroll-text { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.3); writing-mode: vertical-rl; }
+  .scroll-line { width: 1px; height: 60px; background: rgba(255,255,255,0.15); position: relative; overflow: hidden; }
+  .scroll-line::after { content: ''; position: absolute; top: -60px; left: 0; width: 100%; height: 100%; background: var(--gold); animation: scrollDown 2s ease-in-out infinite; }
+  @keyframes scrollDown { 0% { top: -100%; } 100% { top: 100%; } }
+
+  /* --- MARQUEE --- */
+  .marquee-strip { background: var(--gold); padding: 14px 0; overflow: hidden; position: relative; }
+  .marquee-inner { display: flex; white-space: nowrap; animation: marquee 25s linear infinite; width: max-content;}
+  .marquee-item { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--black); font-weight: 600; padding: 0 40px; display: flex; align-items: center; gap: 40px; }
+  .marquee-item::after { content: '◆'; font-size: 6px; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* --- ABOUT --- */
+  .section-about { padding: 140px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; background: var(--black); }
+  .about-label { font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 40px; display: flex; align-items: center; gap: 16px; }
+  .about-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .about-headline { font-family: var(--font-display); font-size: clamp(36px, 4.5vw, 60px); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 32px; }
+  .about-headline em { font-style: italic; color: var(--gold-light); }
+  .about-body { font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.5); font-weight: 300; max-width: 440px; margin-bottom: 48px; }
+  .about-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 40px; }
+  .stat-card { background: var(--dark-2); padding: 40px 32px; position: relative; overflow: hidden; }
+  .stat-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.6s ease; }
+  .stat-card:hover::before { width: 100%; }
+  .stat-number { font-family: var(--font-display); font-size: 54px; font-weight: 300; line-height: 1; color: var(--white); display: flex; align-items: baseline; gap: 4px; }
+  .stat-suffix { font-family: var(--font-display); font-size: 28px; color: var(--gold); }
+  .stat-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 12px; font-weight: 400; }
+
+  /* --- SERVICES --- */
+  .section-services { padding: 140px 60px; background: var(--dark); position: relative; overflow: hidden; }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 80px; flex-wrap: wrap; gap: 20px;}
+  .services-headline { font-family: var(--font-display); font-size: clamp(32px, 4vw, 54px); font-weight: 300; line-height: 1.1; max-width: 500px; letter-spacing: -0.01em; }
+  .services-headline em { font-style: italic; color: var(--gold-light); }
+  .services-desc { font-size: 13px; color: rgba(255,255,255,0.4); max-width: 280px; line-height: 1.8; font-weight: 300; }
+  .service-row { display: grid; grid-template-columns: 80px 1fr auto; align-items: center; padding: 36px 0; border-bottom: 1px solid rgba(255,255,255,0.07); position: relative; overflow: hidden; transition: padding 0.4s ease; }
+  .service-row::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.6s cubic-bezier(0.76, 0, 0.24, 1); }
+  .service-row:hover::before { width: 100%; }
+  .service-row:hover { padding: 36px 12px; }
+  .service-num { font-family: var(--font-display); font-size: 13px; color: var(--gold); font-weight: 400; letter-spacing: 0.1em; transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1); }
+  .service-row:hover .service-num { transform: translateY(-3px); }
+  .service-title { font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 34px); font-weight: 300; letter-spacing: -0.01em; transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1), color 0.3s ease; }
+  .service-row:hover .service-title { transform: translateX(8px); color: var(--gold-light); }
+  .service-tag { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.1); padding: 6px 14px; transition: border-color 0.3s ease, color 0.3s ease; }
+  .service-row:hover .service-tag { border-color: rgba(201,168,76,0.4); color: rgba(201,168,76,0.7); }
+
+  /* --- FEATURES --- */
+  .section-features { padding: 140px 60px; background: var(--black); }
+  .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 80px; }
+  .feature-card { background: var(--dark-2); padding: 56px 48px; position: relative; overflow: hidden; }
+  .feature-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s ease; }
+  .feature-card:hover::after { opacity: 1; }
+  .feature-icon { width: 48px; height: 48px; border: 1px solid rgba(201,168,76,0.3); display: flex; align-items: center; justify-content: center; margin-bottom: 36px; color: var(--gold); transition: border-color 0.3s ease, background 0.3s ease; }
+  .feature-card:hover .feature-icon { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+  .feature-title { font-family: var(--font-display); font-size: 26px; font-weight: 300; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .feature-desc { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.4); font-weight: 300; }
+
+  /* --- SPLIT --- */
+  .section-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; overflow: hidden; }
+  .split-image-wrap { position: relative; overflow: hidden; }
+  .split-image { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .split-image-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent 60%, var(--dark-2) 100%); }
+  .split-content { background: var(--dark-2); padding: 120px 80px; display: flex; flex-direction: column; justify-content: center; }
+  .split-headline { font-family: var(--font-display); font-size: clamp(32px, 3.5vw, 50px); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 32px; }
+  .split-headline em { font-style: italic; color: var(--gold-light); }
+  .split-body { font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.45); font-weight: 300; margin-bottom: 24px; max-width: 420px; }
+  .split-divider { width: 60px; height: 1px; background: rgba(201,168,76,0.4); margin: 40px 0; }
+
+  /* --- FAQ --- */
+  .section-faq { padding: 140px 60px; background: var(--black); max-width: 900px; margin: 0 auto; }
+  .faq-header { text-align: center; margin-bottom: 80px; }
+  .faq-headline { font-family: var(--font-display); font-size: clamp(38px, 5vw, 66px); font-weight: 300; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .faq-sub { font-size: 13px; color: rgba(255,255,255,0.35); letter-spacing: 0.05em; font-weight: 300; }
+  .faq-item { border-top: 1px solid rgba(255,255,255,0.07); overflow: hidden; }
+  .faq-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; gap: 32px; }
+  .faq-q-text { font-family: var(--font-display); font-size: 20px; font-weight: 400; transition: color 0.3s ease; }
+  .faq-item.open .faq-q-text { color: var(--gold-light); }
+  .faq-icon { width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color 0.3s ease, background 0.3s ease, transform 0.4s cubic-bezier(0.76,0,0.24,1); color: rgba(255,255,255,0.5); }
+  .faq-item.open .faq-icon { border-color: var(--gold); background: rgba(201,168,76,0.1); color: var(--gold); transform: rotate(45deg); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.76, 0, 0.24, 1); }
+  .faq-answer-inner { padding: 0 0 28px 0; font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.45); font-weight: 300; max-width: 680px; }
+
+  /* --- BLOG --- */
+  .section-blog { padding: 140px 60px; background: var(--dark); }
+  .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 20px;}
+  .blog-headline { font-family: var(--font-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; letter-spacing: -0.01em; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .blog-card { background: var(--dark-2); overflow: hidden; }
+  .blog-image-wrap { height: 240px; overflow: hidden; position: relative; }
+  .blog-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1); filter: grayscale(30%); }
+  .blog-card:hover .blog-img { transform: scale(1.08); filter: grayscale(0%); }
+  .blog-card-content { padding: 36px 32px; }
+  .blog-category { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 500; }
+  .blog-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; line-height: 1.3; margin-bottom: 16px; transition: color 0.3s ease; }
+  .blog-card:hover .blog-title { color: var(--gold-light); }
+  .blog-excerpt { font-size: 12px; line-height: 1.8; color: rgba(255,255,255,0.35); font-weight: 300; }
+  .blog-author { display: flex; align-items: center; gap: 12px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .author-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--dark); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--gold); font-weight: 600; border: 1px solid rgba(201,168,76,0.2); }
+  .author-name { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 400; letter-spacing: 0.05em; }
+
+  /* --- FOOTER --- */
+  footer { background: var(--dark-2); padding: 80px 60px 40px; border-top: 1px solid rgba(255,255,255,0.05); }
+  .footer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; flex-wrap: wrap; gap: 30px;}
+  .footer-links { display: flex; gap: 40px; list-style: none; }
+  .footer-links a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s ease; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap; gap: 15px;}
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.05em; }
+  .section-label { font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; display: flex; align-items: center; gap: 14px; }
+  .section-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+  /* --- RESPONSIVE BREAKPOINTS --- */
+  @media (max-width: 1024px) {
+    .section-about, .section-split { grid-template-columns: 1fr; gap: 60px; }
+    .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .hero { padding: 0 24px 60px; }
+    .section-about, .section-services, .section-features, .section-faq, .section-blog, footer { padding: 80px 24px; }
+  }
+  @media (max-width: 768px) {
+    .features-grid, .blog-grid { grid-template-columns: 1fr; }
+    .service-row { grid-template-columns: 40px 1fr; gap: 10px; }
+    .service-tag { display: none; }
+    .footer-links { flex-direction: column; gap: 15px; }
+    .hero-portrait-wrap { width: 100%; opacity: 0.4; }
+  }
+</style>
